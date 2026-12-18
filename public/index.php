@@ -26,18 +26,6 @@ Flight::route('GET /', function () {
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::route('POST /reserver', function () {
-    $donnees = Flight::request()->data->getData();   // tableau : nom du champ => valeur
-    $client = $donnees['client'] ?? '';              // '' si le champ est absent
-
-    // ... contrôles, enregistrement ...
-
-    Flight::render('accueil', [
-        // mêmes clés que dans la route GET / : reservations, menus, message, type, saisie, dateJour
-    ]);
-});
-
-
-Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
     $donnees = Flight::request()->data->getData();
 
