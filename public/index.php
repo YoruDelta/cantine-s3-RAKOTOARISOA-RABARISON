@@ -10,6 +10,7 @@ ini_set('display_startup_errors', '1');
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\controllers\ReservationController;
+use App\Database;
 use App\middlewares\RegleMiddleware;
 use App\Regle;
 
