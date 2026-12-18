@@ -4,10 +4,13 @@ namespace App\controllers;
 
 use Flight;
 use App\models\ReservationModel;
+use App\Regle;
 
 class ReservationController {
 
     private ReservationModel $model;
+    private const DATE_PAR_DEFAUT = '2026-03-02';
+
 
     public function __construct() {
         $this->model = new ReservationModel();
@@ -34,5 +37,29 @@ class ReservationController {
             'saisie' => $saisie,
             'dateJour' => $dateJour,
         ]);
+    }
+
+
+    public function annuler(string $id): void {
+        $dateJour = trim((string) (Flight::request()->data->date_jour ?? self::DATE_PAR_DEFAUT));
+        $numero = ctype_digit($id) ? (int) $id : 0;   // "abc" => numéro inconnu
+
+        $reservation = $this->model->trouver($numero);
+        $erreur = Regle::annulation($reservation, $dateJour);
+
+        if ($erreur !== null) {
+            $this->afficher($erreur, 'erreur', [], $dateJour);
+            return;
+        }
+
+        $remboursement = Regle::remboursement($reservation, $dateJour);
+        $this->model->annuler($numero, $dateJour, $remboursement);
+
+        $this->afficher(
+            "Réservation n°$numero annulée. Remboursement : " . number_format($remboursement, 0, '', ' ') . ' Ar.',
+            'succes',
+            [],
+            $dateJour
+        );
     }
 }

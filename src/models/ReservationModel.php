@@ -39,4 +39,24 @@ class ReservationModel {
 
         return (int) $this->pdo->lastInsertId();
     }
+
+        public function trouver(int $id): ?array {
+        $stmt = $this->pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    public function annuler(int $id, string $dateJour, int $remboursement): void {
+        $stmt = $this->pdo->prepare(
+            "UPDATE reservations
+             SET statut = 'annulee', date_annulation = :date_jour, remboursement = :remboursement
+             WHERE id = :id"
+        );
+        $stmt->execute([
+            ':date_jour' => $dateJour,
+            ':remboursement' => $remboursement,
+            ':id' => $id,
+        ]);
+    }
 }
