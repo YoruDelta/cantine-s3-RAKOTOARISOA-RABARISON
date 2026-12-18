@@ -22,4 +22,5 @@ Flight::route('GET /', [ReservationController::class, 'accueil']);
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 Flight::route('POST /reserver', [ReservationController::class, 'save'])->addMiddleware(new RegleMiddleware());
+Flight::route('POST /annuler/@id', [ReservationController::class, 'annuler']);
 Flight::start();
