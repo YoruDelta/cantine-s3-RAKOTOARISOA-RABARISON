@@ -16,7 +16,7 @@ Une ligne par tâche (ou par correction importante).
 | ---------- | ----- | ---------------------------------------- | ------------------------------- | ---------------------------------------- |
 | 18-12-2026 | T1    | 37b2125d6f9383be76836a15734f6c5a444cd093 |                                 | B, aucun remarque nickel                 |
 | 18-12-2026 | T2    | 6fd9650eefb427aff5b40cfb35e1197428b69a84 |                                 | B, aucun remarque nickel                 |
-| 18-12-2026 | T6    |                                          |                                 |                                          |
+| 18-12-2026 | T6    | de1b09a37d4231c3ae8f752e4c62554f0b4c8983 |                                 | B, aucune remarque                       |
 
 ## Difficultés rencontrées
 
