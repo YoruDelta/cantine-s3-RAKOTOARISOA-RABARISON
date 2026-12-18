@@ -13,7 +13,7 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
+| 1 |2026-12-18 |ChatGPT | comment stocker une variable comme un SESSION | Flight::set() est gardée parce qu'elle est utile pour la transfert de donné | var_dump() | 6fd9650eefb427aff5b40cfb35e1197428b69a84|
 | 2 | | | | | | |
 
 ## Bilan personnel

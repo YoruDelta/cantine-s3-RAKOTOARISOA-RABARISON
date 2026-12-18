@@ -1,10 +1,9 @@
 <?php
 
-namespace middlewares\RegleMiddleware;
+namespace App\middlewares;
 
 use App\Database;
 use DateTime;
-use DateTimeImmutable;
 use Flight;
 
 class RegleMiddleware {
@@ -14,21 +13,21 @@ class RegleMiddleware {
 
     public function before() {
         $donnees = Flight::request()->data;
-
+        
         $saisie = [
-            'client'     => trim((string) ($donnees->client ?? '')),
-            'menu'       => (string) ($donnees->menu ?? ''),
+            'client' => trim((string) ($donnees->client ?? '')),
+            'menu' => (string) ($donnees->menu ?? ''),
             'couverts'   => trim((string) ($donnees->couverts ?? '')),
             'date_debut' => trim((string) ($donnees->date_debut ?? '')),
             'date_fin'   => trim((string) ($donnees->date_fin ?? '')),
             'date_jour'  => trim((string) ($donnees->date_jour ?? self::dateParDef)),
-        ];
-
-        $erreur = $this->verifierR1($saisie) ?? $this->verifierR2($saisie);
-
+            ];
+            
+            $erreur = $this->verifierR1($saisie) ?? $this->verifierR2($saisie);
+            
         if ($erreur !== null) {
             $this->afficherErreur($erreur, $saisie);
-            return;
+            exit;
         }
 
         Flight::set('reservation', [
@@ -42,7 +41,7 @@ class RegleMiddleware {
     }
 
     private function verifierR1(array $saisie): ?string {
-        $longueur = mb_strlen($saisie['client']);
+        $longueur = strlen($saisie['client']);
         if ($longueur < 1 || $longueur > 40) {
             return 'Le nom du Client doit etre entre 1 et 40 caractere';
         }
@@ -94,11 +93,11 @@ class RegleMiddleware {
 
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
-            'menus'        => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message'      => $message,
-            'type'         => 'erreur',
-            'saisie'       => $saisie,
-            'dateJour'     => $saisie['date_jour'],
+            'menus'=> $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $message,
+            'type'     => 'erreur',
+            'saisie'   => $saisie,
+            'dateJour' => $saisie['date_jour'],
         ]);
         Flight::stop();
     }
