@@ -1,0 +1,42 @@
+<?php
+
+namespace App\models;
+
+use App\Database;
+use PDO;
+
+class ReservationModel {
+
+    private PDO $pdo;
+
+    public function __construct() {
+        $this->pdo = Database::connexion();
+    }
+
+    public function toutes(): array {
+        return $this->pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll();
+    }
+
+    public function menus(): array {
+        return $this->pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll();
+    }
+
+    public function inserer(array $r): int {
+        $stmt = $this->pdo->prepare(
+            "INSERT INTO reservations
+                (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+            VALUES
+                (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)"
+        );
+        $stmt->execute([
+            ':client'           => $r['client'],
+            ':menu'             => $r['menu'],
+            ':couverts'         => $r['couverts'],
+            ':date_debut'       => $r['date_debut'],
+            ':date_fin'         => $r['date_fin'],
+            ':date_reservation' => $r['date_jour'],
+        ]);
+
+        return (int) $this->pdo->lastInsertId();
+    }
+}
