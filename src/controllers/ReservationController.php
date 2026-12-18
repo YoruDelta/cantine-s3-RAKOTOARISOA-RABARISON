@@ -42,7 +42,7 @@ class ReservationController {
 
     public function annuler(string $id): void {
         $dateJour = trim((string) (Flight::request()->data->date_jour ?? self::DATE_PAR_DEFAUT));
-        $numero = ctype_digit($id) ? (int) $id : 0;   // "abc" => numéro inconnu
+        $numero = ctype_digit($id) ? (int) $id : 0; 
 
         $reservation = $this->model->trouver($numero);
         $erreur = Regle::annulation($reservation, $dateJour);
