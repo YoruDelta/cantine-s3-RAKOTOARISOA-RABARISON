@@ -30,7 +30,7 @@ class ReservationModel
         $stmt = $this->pdo->prepare(
             "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-        VALUES
+        VALUES  
             (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_reservation)"
         );
         $stmt->execute([
@@ -66,5 +66,11 @@ class ReservationModel
             ':remboursement' => $remboursement,
             ':id' => $id,
         ]);
+    }
+    public function prixMenu(string $code): int
+    {
+        $stmt = $this->pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+        $stmt->execute([':code' => $code]);
+        return (int) $stmt->fetchColumn();
     }
 }
