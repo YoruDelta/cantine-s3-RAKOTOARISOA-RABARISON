@@ -19,9 +19,6 @@ class ReservationController {
 
     public function save(): void {
         $r = Flight::get('reservation');
-        if ($r === null) {
-            Flight::halt(400, 'Données de réservation absentes : middleware non exécuté.');
-        }
         Flight::clear('reservation');
 
         $id = $this->model->inserer($r);
