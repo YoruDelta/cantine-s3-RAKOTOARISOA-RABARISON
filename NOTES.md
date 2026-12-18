@@ -94,6 +94,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les nombres à virgule sont stockés en binaire de façon approchée (`0.1 + 0.2 == 0.3` donne `false` en PHP), alors que les entiers en Ariary donnent des calculs exacts.
+2. On garde le montant d'origine, la date d'annulation et le remboursement, que la suppression de la ligne ferait perdre.
+3. Le résultat ne dépend plus du jour d'exécution, et on peut tester n'importe quelle situationsans attendre.
