@@ -38,7 +38,6 @@ class Regle
         return null;
     }
 
-        /** R8 : refuse l'annulation (numéro inconnu, déjà annulée, déjà commencée) ou renvoie null. */
     public static function annulation(?array $reservation, string $dateJour): ?string
     {
         $jour = DateTime::createFromFormat('!Y-m-d', $dateJour);
@@ -61,11 +60,13 @@ class Regle
     {
         $ecart = self::ecartJours($dateJour, $reservation['date_debut']);
 
-        $pourcentage = match (true) {
-            $ecart >= 7 => 100,
-            $ecart >= 3 => 50,
-            default     => 0,
-        };
+        if ($ecart >= 7) {
+            $pourcentage = 100;
+        } elseif ($ecart >= 3) {
+            $pourcentage = 50;
+        } else {
+            $pourcentage = 0;
+        }
 
         return intdiv((int) $reservation['montant'] * $pourcentage, 100);
     }
@@ -74,4 +75,6 @@ class Regle
     {
         return (int) (new DateTime($dateJour))->diff(new DateTime($dateDebut))->format('%r%a');
     }
+
+
 }
