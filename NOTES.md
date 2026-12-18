@@ -2,12 +2,12 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|            | Nom et prénom                                | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ---------- | -------------------------------------------- | ----------------- | ---------------------------- |
+| Étudiant A | RAKOTOARISOA Finoana Michel Antonio Frederic | ETU004788         | Antonio RAKOTOARISOA         |
+| Étudiant B | RABARISON Iary-Ntsu Cristah                  | ETU005011         | Cristah Rabarison            |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/YoruDelta/cantine-s3-RAKOTOARISOA-RABARISON
 
 ---
 
@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Parce que les contrôles du navigateur peuvent être contournés. Le serveur doit donc vérifier les données.
+2. Pour ne compter que les réservations confirmées. Les réservations annulées ne bloquent plus les places.
+3. Pour vérifier les règles dans un ordre précis. Dès qu'une règle échoue, on affiche son erreur et on arrête les vérifications.
 
 ### Niveau 2
 
