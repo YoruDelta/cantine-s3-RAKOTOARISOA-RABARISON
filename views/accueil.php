@@ -80,6 +80,12 @@ $dateJour = $dateJour ?? '2026-03-02';
         <label>Date du jour (paramètre de test)
             <input type="text" name="date_jour" value="<?= $e($dateJour) ?>">
         </label>
+                <label>Montant (vide = calcul automatique)
+            <input type="text" name="montant" value="<?= $e($saisie['montant'] ?? '') ?>">
+        </label>
+        <label>&nbsp;
+            <button type="submit">Réserver</button>
+        </label>
         <label>&nbsp;
             <button type="submit">Réserver</button>
         </label>
