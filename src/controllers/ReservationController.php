@@ -49,8 +49,9 @@ class ReservationController {
 
         if ($erreur !== null) {
             $this->afficher($erreur, 'erreur', [], $dateJour);
-            return;
+            exit;
         }
+
 
         $remboursement = Regle::remboursement($reservation, $dateJour);
         $this->model->annuler($numero, $dateJour, $remboursement);
